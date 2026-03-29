@@ -229,6 +229,7 @@ class StandardPage(Page):
     """
 
     introduction = models.TextField(help_text="Text to describe the page", blank=True)
+    rating = models.IntegerField(default=0, help_text="Customer rating from 1 to 5")
     image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
@@ -276,6 +277,11 @@ class HomePage(Page):
     hero_text = models.CharField(
         max_length=255, help_text="Write an introduction for the bakery"
     )
+    bakery_menu_intro = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Short introduction for the bakery menu"
+    )
     hero_cta = models.CharField(
         verbose_name="Hero CTA",
         max_length=255,
@@ -290,6 +296,10 @@ class HomePage(Page):
         verbose_name="Hero CTA link",
         help_text="Choose a page to link to for the Call to Action",
     )
+    bakery_menu_intro = models.TextField(
+    blank=True,
+    help_text="Short introduction text for the bakery menu"
+)
 
     # Body section of the HomePage
     body = StreamField(
@@ -448,6 +458,10 @@ class GalleryPage(Page):
     """
 
     introduction = models.TextField(help_text="Text to describe the page", blank=True)
+    rating = models.IntegerField(
+    default=0,
+    help_text="Customer rating from 1 to 5 stars"
+    )
     image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
@@ -471,8 +485,10 @@ class GalleryPage(Page):
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
         FieldPanel("body"),
+        FieldPanel("rating"),
         FieldPanel("image"),
         FieldPanel("collection"),
+        
     ]
 
     # Defining what content type can sit under the parent. Since it's a blank
